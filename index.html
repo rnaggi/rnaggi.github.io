@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romil Naggi — OutSystems Technical Lead & Solution Architect</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            panel: '#111115',
+            panelHover: '#16161b',
+            borderLine: '#232329',
+            signal: '#e52d27',
+            signalMuted: 'rgba(229, 45, 39, 0.14)',
+            textMain: '#ededed',
+            textMuted: '#8c8c96',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0a0c;
+      color: #ededed;
+      overflow-x: hidden;
+    }
+
+    /* Fine architectural dot-grid background */
+    .dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Sharp mechanical panel */
+    .eng-panel {
+      background-color: #111115;
+      border: 1px solid #232329;
+      border-radius: 3px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .eng-panel:hover {
+      border-color: #3f3f4a;
+      background-color: #141419;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11px !important;
+      }
+      .dot-grid {
+        background-image: none !important;
+      }
+      header, #toast, .no-print {
+        display: none !important;
+      }
+      .eng-panel {
+        background: #ffffff !important;
+        border: 1px solid #d4d4d8 !important;
+        color: #111111 !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, h4, strong {
+        color: #0a0a0c !important;
+      }
+      p, li, span, div {
+        color: #27272a !important;
+      }
+      .text-signal {
+        color: #b91c1c !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        border-color: #e4e4e7 !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#e52d27]/30 selection:text-white dot-grid">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none no-print">
+    <div class="flex items-center gap-2.5 bg-[#111115] border border-[#e52d27] text-[#ededed] px-4 py-2.5 rounded-[3px] shadow-2xl font-mono text-xs">
+      <span class="w-2 h-2 rounded-full bg-[#e52d27]"></span>
+      <span>EMAIL_COPIED: romilnaggi@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Minimal Architectural Header -->
+  <header class="sticky top-0 z-40 bg-[#0a0a0c]/95 backdrop-blur-sm border-b border-[#232329] no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-7 h-7 rounded-[2px] bg-[#111115] border border-[#232329] group-hover:border-[#e52d27] flex items-center justify-center text-[#ededed] font-mono text-xs font-semibold transition-colors">
+            RN
+          </div>
+          <span class="font-mono text-xs tracking-wider text-[#ededed] uppercase">romil_naggi</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 font-mono text-xs text-[#8c8c96]">
+          <a href="#summary" class="hover:text-[#ededed] transition-colors">01/summary</a>
+          <a href="#competencies" class="hover:text-[#ededed] transition-colors">02/competencies</a>
+          <a href="#experience" class="hover:text-[#ededed] transition-colors">03/experience</a>
+          <a href="#certifications" class="hover:text-[#ededed] transition-colors">04/certifications</a>
+          <button onclick="window.print()" class="ml-2 px-3 py-1.5 rounded-[2px] bg-[#111115] border border-[#232329] hover:border-[#e52d27] text-[#ededed] transition-colors cursor-pointer">
+            <i class="fa-solid fa-print mr-1.5 text-[#e52d27]"></i>print_cv
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 text-[#8c8c96] hover:text-white">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#232329] bg-[#0a0a0c]">
+      <div class="px-4 py-3 space-y-2 font-mono text-xs">
+        <a href="#summary" class="block py-2 text-[#8c8c96] hover:text-[#ededed]">01 / SUMMARY</a>
+        <a href="#competencies" class="block py-2 text-[#8c8c96] hover:text-[#ededed]">02 / COMPETENCIES</a>
+        <a href="#experience" class="block py-2 text-[#8c8c96] hover:text-[#ededed]">03 / EXPERIENCE</a>
+        <a href="#certifications" class="block py-2 text-[#8c8c96] hover:text-[#ededed]">04 / CERTIFICATIONS</a>
+        <button onclick="window.print()" class="w-full text-left py-2 text-[#e52d27] border-t border-[#232329] mt-2 pt-3">
+          <i class="fa-solid fa-print mr-2"></i>PRINT / EXPORT PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- HERO SECTION -->
+    <section class="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-[#232329]">
+      <!-- Live Status Badge -->
+      <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-[2px] bg-[#111115] border border-[#232329] font-mono text-[11px] tracking-wider text-[#ededed] uppercase mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e52d27] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#e52d27]"></span>
+        </span>
+        AVAILABLE FOR TECH LEAD & ARCHITECT ROLES
+      </div>
+
+      <!-- Name & Role -->
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white uppercase leading-none mb-4">
+        ROMIL NAGGI
+      </h1>
+      <p class="font-mono text-sm sm:text-base text-[#8c8c96] mb-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="text-[#ededed]">OutSystems Technical Lead</span>
+        <span class="text-[#e52d27]">•</span>
+        <span class="text-[#ededed]">Solution Architect</span>
+        <span class="text-[#e52d27]">•</span>
+        <span class="text-[#ededed]">Team Leader</span>
+      </p>
+
+      <!-- Direct Metadata Grid -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-[2px] bg-[#111115] border border-[#232329] text-[#ededed]">
+          <i class="fa-solid fa-location-dot text-[#e52d27]"></i> Portugal
+        </span>
+        <a href="tel:+351913021853" class="inline-flex items-center gap-2 px-3 py-2 rounded-[2px] bg-[#111115] border border-[#232329] hover:border-[#3f3f4a] text-[#ededed] transition-colors">
+          <i class="fa-solid fa-phone text-[#8c8c96]"></i> +351 913 021 853
+        </a>
+        <div class="inline-flex items-center rounded-[2px] bg-[#111115] border border-[#232329] overflow-hidden">
+          <a href="mailto:romilnaggi@gmail.com" class="inline-flex items-center gap-2 px-3 py-2 text-[#ededed] hover:bg-[#16161b] transition-colors">
+            <i class="fa-solid fa-envelope text-[#8c8c96]"></i> romilnaggi@gmail.com
+          </a>
+          <button id="copy-email-btn" title="Copy email" class="px-3 py-2 border-l border-[#232329] text-[#8c8c96] hover:text-[#e52d27] hover:bg-[#16161b] transition-colors cursor-pointer no-print">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Engineering Key Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 border border-[#232329] bg-[#111115] rounded-[3px] divide-y sm:divide-y-0 sm:divide-x divide-[#232329]">
+        <div class="p-4 sm:p-5">
+          <div class="font-mono text-2xl font-bold text-white">9+</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#8c8c96] mt-1">Years Experience</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono text-2xl font-bold text-white">Up to 5</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#8c8c96] mt-1">Team Size Led</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono text-2xl font-bold text-[#e52d27]">11</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#8c8c96] mt-1">Certifications</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono text-2xl font-bold text-white">O11 / ODC</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#8c8c96] mt-1">Core Platforms</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / SUMMARY -->
+    <section id="summary" class="py-12 sm:py-16 border-b border-[#232329] reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-mono text-xs text-[#e52d27] font-semibold">01 /</span>
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[#8c8c96]">Summary</h2>
+      </div>
+      <p class="text-[#ededed] text-base sm:text-lg leading-relaxed max-w-4xl font-light">
+        IT professional with <strong class="font-semibold text-white">9+ years of experience</strong> delivering enterprise software solutions, primarily on the OutSystems platform. Proven track record in technical leadership, solution architecture, team management (<strong class="font-semibold text-white">leading teams of up to 5 developers</strong>), application modernization, and complex system integrations. Combines strong hands-on expertise across OutSystems, C#, SQL, and web technologies with effective stakeholder communication, delivery coordination, and a strong focus on software quality, scalability, and maintainability.
+      </p>
+    </section>
+
+    <!-- 02 / CORE COMPETENCIES -->
+    <section id="competencies" class="py-12 sm:py-16 border-b border-[#232329] reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-[#e52d27] font-semibold">02 /</span>
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[#8c8c96]">Core Competencies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[#232329] rounded-[3px] bg-[#111115] divide-y lg:divide-y-0 lg:divide-x divide-[#232329]">
+        <!-- Column 1: Leadership & Delivery -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#e52d27] mb-3">// Leadership & Delivery</div>
+          <ul class="space-y-3 text-sm text-[#ededed]">
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Direct management of teams up to 5 people</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Project planning, effort estimation & task allocation</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Direct client & stakeholder communication</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Project coordination & delivery management</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Agile / Scrum</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Architecture & Tech Leadership -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#e52d27] mb-3">// Architecture & Tech Leadership</div>
+          <ul class="space-y-3 text-sm text-[#ededed]">
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Solution architecture design & technical decision-making</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Definition & enforcement of technical standards</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Code reviews & quality assurance</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>OutSystems best practices & mentoring</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#8c8c96] text-xs mt-0.5">—</span>
+              <span>Architecture reviews & technical debt assessment</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Technical Stack -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#e52d27] mb-3">// Technical Stack</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#e52d27]/50 text-white text-xs font-mono">OutSystems 11 & 10</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#e52d27]/50 text-white text-xs font-mono">ODC</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">C#</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">ASP.NET MVC</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">SQL / SQL Server</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">REST & SOAP Web Services</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">Azure DevOps</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">Node.js</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">HTML / CSS</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">OAuth 2.0</span>
+            <span class="px-2.5 py-1 rounded-[2px] bg-[#0a0a0c] border border-[#232329] text-[#ededed] text-xs font-mono">Jira & Confluence</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="py-12 sm:py-16 border-b border-[#232329]">
+      <div class="flex items-center gap-3 mb-10 reveal">
+        <span class="font-mono text-xs text-[#e52d27] font-semibold">03 /</span>
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[#8c8c96]">Professional Experience</h2>
+      </div>
+
+      <div class="relative border-l border-[#232329] ml-2 sm:ml-3 pl-6 sm:pl-8 space-y-6">
+
+        <!-- 1. SCML — Edge People -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#e52d27] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">SCML — Edge People</h3>
+              <span class="font-mono text-xs text-[#e52d27] bg-[#e52d27]/10 border border-[#e52d27]/30 px-2.5 py-0.5 rounded-[2px] w-fit">Aug 2021 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Developer / Technical Lead / Team Leader</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#e52d27] font-mono text-xs mt-1">›</span><span>Reviewed application architecture and assessed technical debt, identifying opportunities to improve maintainability, performance, and overall solution quality.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#e52d27] font-mono text-xs mt-1">›</span><span>Guided, mentored, and managed developers in applying OutSystems best practices, conducting code reviews, and enforcing technical standards.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#e52d27] font-mono text-xs mt-1">›</span><span>Contributed to the development of an internal web application for employee management, covering employment status tracking and working conditions updates.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#e52d27] font-mono text-xs mt-1">›</span><span>Delivered proofs of concept covering Integrated Authentication, API security with OAuth 2.0, and Workflow Builder.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#e52d27] font-mono text-xs mt-1">›</span><span>Responsible for the development and technical oversight of the Placard web and mobile applications.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 11</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Redmine</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Azure DevOps</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">OAuth 2.0</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Unicre — Affinity Portugal -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#52525b] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">Unicre — Affinity Portugal</h3>
+              <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px] w-fit">Aug 2019 – Jul 2021</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Team Leader / Technical Lead</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Led the migration of a legacy core financial system to OutSystems 11, coordinating delivery and managing technical risks.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Oversaw the development of a web application managing the full lifecycle of credit contracts, from creation through settlement.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Leveraged Business Process Technology (BPT) and web services to orchestrate batch processing and data exchange with external systems.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Designed and developed web services exposing financial data to the Homebanking web and mobile platforms.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 11</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">C#</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">SQL Server 2016</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">REST/SOAP</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">BPT</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Azure DevOps</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Daymon — Affinity Portugal -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#52525b] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">Daymon — Affinity Portugal</h3>
+              <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px] w-fit">Aug 2019 – Oct 2021</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Solution Architect</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Architected and contributed to an end-to-end product development platform enabling retailers to create, manage, and deliver products.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Designed scalable components to streamline and automate the product lifecycle, from design and manufacturing through distribution.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 10</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">C#</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">SQL Server 2016</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">REST</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Jira</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Confluence</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Galp Iberia — Affinity Portugal -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#52525b] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">Galp Iberia — Affinity Portugal</h3>
+              <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px] w-fit">Mar 2019 – Aug 2019</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Technical Lead / Solution Architect</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Contributed to the architecture and delivery of a B2C loyalty program designed to boost customer engagement, drive spending, and gather actionable customer insights.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Worked across the full solution scope, including a native mobile application, web portal, and back-office system built in OutSystems 11.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 11</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">C#</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">SQL Server 2016</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">REST/SOAP</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Jira</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Confluence</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Mercedes-Benz Financial Services -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#3f3f4a] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">Mercedes-Benz Financial Services</h3>
+              <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px] w-fit">Aug 2017 – Mar 2019</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Junior Developer</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Developed a dealer-facing Proposal Management System supporting the creation of simulations, proposals, and contracts.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Contributed to a customer portal for simulations, news, products, and services, along with the back-office application used to manage it.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Worked across .NET web development and OutSystems applications backed by SQL Server.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Used TFS 2013 and GitHub for source control, task management, and team collaboration.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">C#</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">ASP.NET MVC</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 10</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">SQL Server 2012</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Node.js</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">TFS / GitHub</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. ISEL Final Project -->
+        <article class="relative reveal">
+          <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-2.5 h-2.5 bg-[#3f3f4a] border-2 border-[#0a0a0c]"></span>
+          <div class="eng-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">ISEL Final Project — Do iT Lean</h3>
+              <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px] w-fit">Feb 2017 – Aug 2017</span>
+            </div>
+            <div class="font-mono text-xs text-[#8c8c96] mb-4">Developer</div>
+            <ul class="space-y-2 text-sm text-[#d4d4d8] mb-5">
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Researched the feasibility of integrating chatbot technologies with the OutSystems platform.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Implemented chatbot capabilities using Node.js, C#, Microsoft Bot Framework, and Wit.ai, exposing conversational features via web services for OutSystems consumption.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8c8c96] font-mono text-xs mt-1">›</span><span>Built a real-time OutSystems messaging interface powered by Firebase.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#232329] font-mono text-[11px] text-[#8c8c96]">
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Node.js</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">C#</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329] text-[#ededed]">OutSystems 10</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Bot Framework</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Wit.ai</span>
+              <span class="px-2 py-0.5 bg-[#0a0a0c] border border-[#232329]">Firebase</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / EDUCATION & CERTIFICATIONS -->
+    <section id="certifications" class="py-12 sm:py-16 border-b border-[#232329] reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-[#e52d27] font-semibold">04 /</span>
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[#8c8c96]">Education & Certifications</h2>
+      </div>
+
+      <!-- Education -->
+      <div class="eng-panel p-5 mb-6 border-l-2 border-l-[#e52d27] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-white">BSc in Computer Science Engineering</h3>
+          <p class="text-sm text-[#8c8c96]">ISEL — Instituto Superior de Engenharia de Lisboa</p>
+        </div>
+        <span class="font-mono text-xs text-[#ededed] bg-[#0a0a0c] border border-[#232329] px-3 py-1 rounded-[2px] w-fit">2017</span>
+      </div>
+
+      <!-- 11 Certifications Ledger (Sorted Newest First) -->
+      <div class="border border-[#232329] rounded-[3px] bg-[#111115] divide-y divide-[#232329]">
+        <!-- Newest Highlighted: 2024 -->
+        <div class="p-4 flex items-center justify-between gap-4 bg-[#141419]">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#e52d27] shrink-0"></span>
+            <div>
+              <div class="text-sm font-semibold text-white">
+                Expert Traditional Web Developer (O11)
+                <span class="ml-2 font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#e52d27]/15 border border-[#e52d27]/40 text-[#e52d27]">Expert</span>
+              </div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#ededed] shrink-0">2024</span>
+        </div>
+
+        <!-- Newest Highlighted: 2023 -->
+        <div class="p-4 flex items-center justify-between gap-4 bg-[#141419]">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#e52d27] shrink-0"></span>
+            <div>
+              <div class="text-sm font-semibold text-white">
+                Associate Developer ODC
+                <span class="ml-2 font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#e52d27]/15 border border-[#e52d27]/40 text-[#e52d27]">ODC</span>
+              </div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#ededed] shrink-0">2023</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Associate Tech Lead</div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2021</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Professional Web Developer</div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2020</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Associate Reactive Developer</div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2020</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Professional Scrum Master</div>
+              <div class="font-mono text-xs text-[#8c8c96]">Scrum.org</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2019</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Associate Web Developer</div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2019</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#52525b] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Associate Mobile Developer</div>
+              <div class="font-mono text-xs text-[#8c8c96]">OutSystems</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2018</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#3f3f4a] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Professional C# Certification</div>
+              <div class="font-mono text-xs text-[#8c8c96]">Rumos</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2014</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#3f3f4a] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Professional Web Design Certification</div>
+              <div class="font-mono text-xs text-[#8c8c96]">Rumos</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2014</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 bg-[#3f3f4a] shrink-0"></span>
+            <div>
+              <div class="text-sm font-medium text-[#ededed]">Professional Java Certification</div>
+              <div class="font-mono text-xs text-[#8c8c96]">Rumos</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-[#8c8c96] shrink-0">2014</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / LANGUAGES & FOOTER -->
+    <section class="pt-12 sm:pt-16 reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-mono text-xs text-[#e52d27] font-semibold">05 /</span>
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[#8c8c96]">Languages</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
+        <div class="eng-panel p-4 flex items-center justify-between">
+          <span class="text-sm font-medium text-white">Portuguese</span>
+          <span class="font-mono text-xs text-[#ededed] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px]">Native</span>
+        </div>
+        <div class="eng-panel p-4 flex items-center justify-between">
+          <span class="text-sm font-medium text-white">English</span>
+          <span class="font-mono text-xs text-[#8c8c96] bg-[#0a0a0c] border border-[#232329] px-2.5 py-0.5 rounded-[2px]">B1 (Intermediate)</span>
+        </div>
+      </div>
+
+      <footer class="pt-8 border-t border-[#232329] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#8c8c96]">
+        <div>© <span id="year"></span> ROMIL NAGGI // ALL RIGHTS RESERVED</div>
+        <div class="flex items-center gap-4">
+          <a href="mailto:romilnaggi@gmail.com" class="hover:text-[#e52d27] transition-colors">romilnaggi@gmail.com</a>
+          <span>•</span>
+          <span>+351 913 021 853</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy Email with Toast
+    const copyBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+
+    function showToast() {
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'romilnaggi@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
